@@ -1,85 +1,23 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#ffffff" />
-  <title>Image Optimizer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#243d2b" /><title>Image Optimizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /><link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#" aria-label="Image Optimizer home"><span class="brand-mark">✦</span>image optimizer</a>
-    <div class="top-actions"><button class="icon-button" id="themeToggle" aria-label="Toggle color theme">◐</button><button class="help-button" id="helpButton">?</button></div>
-  </header>
-
-  <main class="shell">
-    <section class="hero" aria-labelledby="pageTitle">
-      <p class="eyebrow">FAST • PRIVATE • IN YOUR BROWSER</p>
-      <h1 id="pageTitle">Make every image lighter.</h1>
-      <p>Optimize, convert, rename, and download in one place.</p>
-    </section>
-
-    <section class="workspace" aria-label="Image optimization workspace">
-      <div class="drop-zone" id="dropZone" tabindex="0" role="button" aria-label="Upload images. Drop images, click to browse, or paste.">
-        <input id="fileInput" type="file" accept="image/*,.heic,.heif" multiple hidden />
-        <div class="drop-orb"><span>↑</span></div>
-        <h2>Drop images here</h2>
-        <p>or <button class="text-button" id="browseButton">browse files</button> · paste from clipboard</p>
-        <div class="supported"><span>JPG</span><span>PNG</span><span>WEBP</span><span>GIF</span><span>AVIF</span><span>SVG</span><span>+ more</span></div>
-      </div>
-
-      <div class="add-row">
-        <button class="secondary-button" id="urlButton"><span>↗</span> Add from URL</button>
-        <span>or drag, paste, or click above</span>
-      </div>
-
-      <section class="settings" aria-label="Output settings">
-        <div class="setting-group grow">
-          <label for="outputFormat">Convert to</label>
-          <select id="outputFormat">
-            <option value="original">Keep original</option>
-            <option value="image/webp" selected>WebP</option>
-            <option value="image/jpeg">JPG</option>
-            <option value="image/png">PNG</option>
-          </select>
-        </div>
-        <div class="setting-group quality-group grow">
-          <div class="label-line"><label for="quality">Quality</label><output id="qualityValue" for="quality">92%</output></div>
-          <input id="quality" type="range" min="60" max="100" value="92" />
-          <div class="range-hints"><span>Smaller</span><span>Best</span></div>
-        </div>
-        <div class="setting-group toggle-group">
-          <label for="resizeToggle">Resize</label>
-          <button class="switch" id="resizeToggle" role="switch" aria-checked="false"><span></span></button>
-        </div>
-        <div class="setting-group dimensions is-disabled" id="dimensions">
-          <label>Max size</label>
-          <div><input id="maxWidth" aria-label="Maximum width" type="number" min="1" placeholder="Width" /><span>×</span><input id="maxHeight" aria-label="Maximum height" type="number" min="1" placeholder="Height" /></div>
-        </div>
-      </section>
-
-      <section class="queue empty" id="queue" aria-live="polite">
-        <div class="queue-head"><div><h2>Your images <span id="count">0</span></h2><p id="queueSubtext">Add images to get started</p></div><button class="clear-button" id="clearAll" hidden>Clear all</button></div>
-        <div id="fileList"></div>
-      </section>
-
-      <section class="result-actions" id="resultActions" hidden>
-        <div class="result-summary"><span class="success-dot">✓</span><span id="resultText">Ready</span></div>
-        <div class="download-actions"><button class="secondary-button" id="downloadAll">Download all</button><button class="primary-button" id="downloadZip">Download .zip <span>↓</span></button></div>
-      </section>
-    </section>
-
-    <p class="privacy-note"><span>⌁</span> Your files stay on this device. Nothing is uploaded.</p>
-  </main>
-
-  <dialog id="urlDialog"><form method="dialog" class="dialog-card"><button class="dialog-close" value="cancel" aria-label="Close">×</button><h2>Add image from URL</h2><p>Paste a direct link to an image.</p><label for="urlInput">Image URL</label><input id="urlInput" type="url" placeholder="https://example.com/image.jpg" autocomplete="url" /><div class="dialog-actions"><button value="cancel" class="secondary-button">Cancel</button><button type="button" class="primary-button" id="fetchUrl">Add image</button></div><small id="urlError" role="alert"></small></form></dialog>
-  <dialog id="helpDialog"><form method="dialog" class="dialog-card"><button class="dialog-close" value="cancel" aria-label="Close">×</button><h2>Simple by design</h2><p>Choose images, select an output format, then download. For the best size savings, use WebP or JPG at 85–92% quality.</p><button class="primary-button full" value="cancel">Got it</button></form></dialog>
-
-  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
-  <script src="app.js"></script>
-</body>
-</html>
+<header class="topbar"><a class="brand" href="#" aria-label="Image Optimizer home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5zM7 16l3.2-3.5 2.4 2.5 2-2 2.4 3M8.5 9.5h.01"/></svg><span>image optimizer</span></a><button class="help-button" id="helpButton" aria-label="How it works">How it works</button></header>
+<main class="shell">
+<section class="hero" aria-labelledby="pageTitle"><p class="eyebrow">IMAGE TOOLS</p><h1 id="pageTitle">Optimize images, your way.</h1><p>Convert, resize, and add a watermark before you download.</p></section>
+<section class="workspace" aria-label="Image optimization workspace">
+<div class="drop-zone" id="dropZone" tabindex="0" role="button" aria-label="Upload images. Drop images, click to browse, or paste."><input id="fileInput" type="file" accept="image/*,.heic,.heif,.tif,.tiff,.bmp,.ico,.jxl" multiple hidden />
+<svg class="upload-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14v4.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V14"/></svg><h2>Drop images here</h2><p>or <button class="text-button" id="browseButton">choose files</button> · paste from clipboard</p><div class="supported"><span>JPG</span><span>PNG</span><span>WEBP</span><span>AVIF</span><span>GIF</span><span>SVG</span><span>HEIC</span><span>TIFF</span><span>BMP</span><span>ICO</span></div></div>
+<div class="add-row"><button class="secondary-button" id="urlButton"><svg viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M19 14v4.5A1.5 1.5 0 0 1 17.5 20h-12A1.5 1.5 0 0 1 4 18.5v-12A1.5 1.5 0 0 1 5.5 5H10"/></svg> Add from URL</button></div>
+<section class="settings" aria-label="Output settings"><div class="setting-group grow"><label for="outputFormat">Convert to</label><select id="outputFormat"><option value="original">Keep original</option><option value="image/webp" selected>WebP</option><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/avif">AVIF</option></select></div><div class="setting-group quality-group grow"><div class="label-line"><label for="quality">Quality</label><output id="qualityValue" for="quality">92%</output></div><input id="quality" type="range" min="60" max="100" value="92" /><div class="range-hints"><span>Smaller</span><span>Best</span></div></div><div class="setting-group toggle-group"><label for="resizeToggle">Resize</label><button class="switch" id="resizeToggle" role="switch" aria-checked="false"><span></span></button></div><div class="setting-group dimensions is-disabled" id="dimensions"><label>Max size</label><div><input id="maxWidth" aria-label="Maximum width" type="number" min="1" placeholder="Width" /><span>×</span><input id="maxHeight" aria-label="Maximum height" type="number" min="1" placeholder="Height" /></div></div></section>
+<section class="watermark" aria-labelledby="watermarkTitle"><div class="watermark-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19h14M8 15.5L12 5l4 10.5M9.5 12h5"/></svg><div><h2 id="watermarkTitle">Watermark</h2><p>Add your name or a logo to every image.</p></div><button class="switch" id="watermarkToggle" role="switch" aria-checked="false" aria-label="Enable watermark"><span></span></button></div><div class="watermark-controls is-disabled" id="watermarkControls"><div class="watermark-type"><button class="watermark-tab active" data-watermark="text">Text</button><button class="watermark-tab" data-watermark="image">Logo upload</button></div><div class="watermark-fields" id="textWatermarkFields"><label>Watermark text<input id="watermarkText" maxlength="80" placeholder="© Your brand" /></label><label>Text color<input id="watermarkColor" type="color" value="#ffffff" /></label><label>Size<select id="watermarkSize"><option value="0.035">Small</option><option value="0.055" selected>Medium</option><option value="0.075">Large</option></select></label></div><div class="watermark-fields" id="imageWatermarkFields" hidden><label class="logo-file">Upload logo<input id="logoInput" type="file" accept="image/png,image/webp,image/jpeg,image/svg+xml" hidden /><span id="logoFileName">Choose PNG, WebP, JPG or SVG</span></label><label>Logo size<select id="logoSize"><option value="0.12">Small</option><option value="0.18" selected>Medium</option><option value="0.25">Large</option></select></label></div><label>Position<select id="watermarkPosition"><option value="bottom-right" selected>Bottom right</option><option value="bottom-left">Bottom left</option><option value="top-right">Top right</option><option value="top-left">Top left</option><option value="center">Center</option></select></label><label>Opacity<input id="watermarkOpacity" type="range" min="20" max="100" value="85" /><output id="opacityValue">85%</output></label></div></section>
+<section class="queue empty" id="queue" aria-live="polite"><div class="queue-head"><div><h2>Your images <span id="count">0</span></h2><p id="queueSubtext">Add images to get started</p></div><button class="clear-button" id="clearAll" hidden>Clear all</button></div><div id="fileList"></div></section>
+<section class="result-actions" id="resultActions" hidden><div class="result-summary"><span class="success-dot">✓</span><span id="resultText">Ready</span></div><div class="download-actions"><button class="secondary-button" id="downloadAll">Download all</button><button class="primary-button" id="downloadZip">Download .zip</button></div></section>
+</section></main>
+<dialog id="urlDialog"><form method="dialog" class="dialog-card"><button class="dialog-close" value="cancel" aria-label="Close">×</button><h2>Add image from URL</h2><p>Paste a direct image link.</p><label for="urlInput">Image URL</label><input id="urlInput" type="url" placeholder="https://example.com/image.jpg" autocomplete="url" /><div class="dialog-actions"><button value="cancel" class="secondary-button">Cancel</button><button type="button" class="primary-button" id="fetchUrl">Add image</button></div><small id="urlError" role="alert"></small></form></dialog>
+<dialog id="helpDialog"><form method="dialog" class="dialog-card"><button class="dialog-close" value="cancel" aria-label="Close">×</button><h2>Built for better images</h2><p>Choose images, set the output and quality, then download. Use WebP or AVIF for efficient files, or JPG for broad compatibility.</p><button class="primary-button full" value="cancel">Got it</button></form></dialog><script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script><script src="app.js"></script></body></html>
