@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>Image Optimizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Image Optimizer home"><span class="brand-mark">✦</span>image optimizer</a>
+    <div class="top-actions"><button class="icon-button" id="themeToggle" aria-label="Toggle color theme">◐</button><button class="help-button" id="helpButton">?</button></div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="pageTitle">
+      <p class="eyebrow">FAST • PRIVATE • IN YOUR BROWSER</p>
+      <h1 id="pageTitle">Make every image lighter.</h1>
+      <p>Optimize, convert, rename, and download in one place.</p>
+    </section>
+
+    <section class="workspace" aria-label="Image optimization workspace">
+      <div class="drop-zone" id="dropZone" tabindex="0" role="button" aria-label="Upload images. Drop images, click to browse, or paste.">
+        <input id="fileInput" type="file" accept="image/*,.heic,.heif" multiple hidden />
+        <div class="drop-orb"><span>↑</span></div>
+        <h2>Drop images here</h2>
+        <p>or <button class="text-button" id="browseButton">browse files</button> · paste from clipboard</p>
+        <div class="supported"><span>JPG</span><span>PNG</span><span>WEBP</span><span>GIF</span><span>AVIF</span><span>SVG</span><span>+ more</span></div>
+      </div>
+
+      <div class="add-row">
+        <button class="secondary-button" id="urlButton"><span>↗</span> Add from URL</button>
+        <span>or drag, paste, or click above</span>
+      </div>
+
+      <section class="settings" aria-label="Output settings">
+        <div class="setting-group grow">
+          <label for="outputFormat">Convert to</label>
+          <select id="outputFormat">
+            <option value="original">Keep original</option>
+            <option value="image/webp" selected>WebP</option>
+            <option value="image/jpeg">JPG</option>
+            <option value="image/png">PNG</option>
+          </select>
+        </div>
+        <div class="setting-group quality-group grow">
+          <div class="label-line"><label for="quality">Quality</label><output id="qualityValue" for="quality">92%</output></div>
+          <input id="quality" type="range" min="60" max="100" value="92" />
+          <div class="range-hints"><span>Smaller</span><span>Best</span></div>
+        </div>
+        <div class="setting-group toggle-group">
+          <label for="resizeToggle">Resize</label>
+          <button class="switch" id="resizeToggle" role="switch" aria-checked="false"><span></span></button>
+        </div>
+        <div class="setting-group dimensions is-disabled" id="dimensions">
+          <label>Max size</label>
+          <div><input id="maxWidth" aria-label="Maximum width" type="number" min="1" placeholder="Width" /><span>×</span><input id="maxHeight" aria-label="Maximum height" type="number" min="1" placeholder="Height" /></div>
+        </div>
+      </section>
+
+      <section class="queue empty" id="queue" aria-live="polite">
+        <div class="queue-head"><div><h2>Your images <span id="count">0</span></h2><p id="queueSubtext">Add images to get started</p></div><button class="clear-button" id="clearAll" hidden>Clear all</button></div>
+        <div id="fileList"></div>
+      </section>
+
+      <section class="result-actions" id="resultActions" hidden>
+        <div class="result-summary"><span class="success-dot">✓</span><span id="resultText">Ready</span></div>
+        <div class="download-actions"><button class="secondary-button" id="downloadAll">Download all</button><button class="primary-button" id="downloadZip">Download .zip <span>↓</span></button></div>
+      </section>
+    </section>
+
+    <p class="privacy-note"><span>⌁</span> Your files stay on this device. Nothing is uploaded.</p>
+  </main>
+
+  <dialog id="urlDialog"><form method="dialog" class="dialog-card"><button class="dialog-close" value="cancel" aria-label="Close">×</button><h2>Add image from URL</h2><p>Paste a direct link to an image.</p><label for="urlInput">Image URL</label><input id="urlInput" type="url" placeholder="https://example.com/image.jpg" autocomplete="url" /><div class="dialog-actions"><button value="cancel" class="secondary-button">Cancel</button><button type="button" class="primary-button" id="fetchUrl">Add image</button></div><small id="urlError" role="alert"></small></form></dialog>
+  <dialog id="helpDialog"><form method="dialog" class="dialog-card"><button class="dialog-close" value="cancel" aria-label="Close">×</button><h2>Simple by design</h2><p>Choose images, select an output format, then download. For the best size savings, use WebP or JPG at 85–92% quality.</p><button class="primary-button full" value="cancel">Got it</button></form></dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
